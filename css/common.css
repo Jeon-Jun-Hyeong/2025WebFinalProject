@@ -1,0 +1,447 @@
+/* 공통 스타일 - ESG 웹사이트 */
+
+/* 전역 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #FFE4A3;
+    --secondary-color: #2E3D86;
+    --text-color: #2E3D86;
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Noto Sans KR', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #ffffff;
+}
+
+/* GNB (Global Navigation Bar) */
+.gnb {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--primary-color);
+    padding: 1rem 2rem;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.gnb.hidden {
+    transform: translateY(-100%);
+}
+
+.gnb-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gnb-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.gnb-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.gnb-menu a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+}
+
+.gnb-menu a:hover,
+.gnb-menu a.active {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* 드롭다운 메뉴 */
+.menu-dropdown {
+    position: relative;
+}
+
+.menu-trigger {
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    display: none;
+    position: fixed;
+    top: 80px;
+    right: 2rem;
+    background-color: var(--primary-color);
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    list-style: none;
+    min-width: 150px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+    padding: 0.5rem 0;
+}
+
+.dropdown-menu li {
+    border-bottom: 1px solid rgba(46, 61, 134, 0.2);
+}
+
+.dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: var(--transition);
+    border-radius: 0;
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.close-dropdown {
+    font-weight: bold;
+    text-align: center;
+    background-color: #2E3D86 !important;
+    color: #FFE4A3 !important;
+}
+
+.close-dropdown:hover {
+    background-color: var(--secondary-color) !important;
+    color: var(--primary-color) !important;
+    opacity: 0.9;
+}
+
+/* 모바일 메뉴 토글 버튼 */
+.gnb-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+/* 메인 콘텐츠 영역 */
+.main-content {
+    margin-top: 80px;
+    min-height: calc(100vh - 80px - 200px);
+}
+
+/* 공통 컨테이너 */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* 모서리 둥근 사각형 컨테이너 */
+.rounded-container {
+    background-color: #ffffff;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(46, 61, 134, 0.1);
+}
+
+.rounded-container-outer {
+    background-color: var(--secondary-color);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+}
+
+/* 즐겨찾기 버튼 */
+.favorite-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #ccc;
+    transition: var(--transition);
+    padding: 0.5rem;
+}
+
+.favorite-btn:hover,
+.favorite-btn.active {
+    color: #FFD700;
+    transform: scale(1.2);
+}
+
+.favorite-btn.active::before {
+    content: '★';
+}
+
+.favorite-btn::before {
+    content: '☆';
+}
+
+/* 버튼 스타일 */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    box-shadow: 0 4px 15px rgba(46, 61, 134, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 1.5rem 3rem;
+    font-size: 1.2rem;
+}
+
+/* 카드 스타일 */
+.card {
+    background-color: #ffffff;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 푸터 */
+.footer {
+    background-color: #FFE4A3;
+    color: #2E3D86;
+    padding: 1.5rem 1rem 0.5rem;
+    margin-top: 2rem;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-section h3 {
+    background-color: #2E3D86;
+    color: #FFE4A3;
+    padding: 0.3rem 0.8rem;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    font-size: 0.9rem;
+}
+
+.footer-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+.footer-logo-img {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.footer-section.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-section.footer-right h3 {
+    margin-bottom: 0;
+}
+
+.footer-images {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.footer-partner-img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.footer-section.footer-right h3 {
+    background-color: transparent;
+    color: #2E3D86;
+    padding: 0;
+    border-radius: 0;
+}
+
+.footer-section p,
+.footer-section ul {
+    line-height: 1.4;
+    font-size: 0.85rem;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: #2E3D86;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(46, 61, 134, 0.3);
+    font-size: 0.9rem;
+}
+
+/* 로딩 스피너 */
+.spinner {
+    border: 4px solid rgba(255, 228, 163, 0.3);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 반응형 디자인 - 태블릿 */
+@media (max-width: 1024px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 반응형 디자인 - 모바일 */
+@media (max-width: 768px) {
+    .gnb {
+        padding: 1rem;
+    }
+
+    .gnb-toggle {
+        display: block;
+    }
+
+    .gnb-menu {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background-color: var(--primary-color);
+        flex-direction: column;
+        padding: 1rem;
+        transform: translateX(-100%);
+        transition: var(--transition);
+        gap: 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .gnb-menu.active {
+        transform: translateX(0);
+    }
+
+    .gnb-menu li {
+        padding: 0.5rem 0;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .rounded-container-outer {
+        padding: 1rem;
+    }
+
+    .rounded-container {
+        padding: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .gnb-logo {
+        font-size: 1.2rem;
+    }
+
+    .container {
+        padding: 0.5rem;
+    }
+}

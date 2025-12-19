@@ -1,0 +1,270 @@
+/* 자료실 페이지 스타일 */
+
+.library-page {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    background-color: #ffffff;
+}
+
+/* 상단 검색바 */
+.top-search-section {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: #ffffff;
+    border: 2px solid var(--secondary-color);
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.search-icon {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.search-icon:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.top-search-input {
+    flex: 1;
+    border: none;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    background-color: transparent;
+    outline: none;
+}
+
+.top-search-input::placeholder {
+    color: #999;
+}
+
+/* 사이드바 */
+.sidebar {
+    background-color: #ffffff;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+    border: 1px solid rgba(46, 61, 134, 0.1);
+}
+
+.sidebar h2 {
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* 검색 바 */
+.search-bar {
+    margin-bottom: 2rem;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    background-color: white;
+    color: var(--secondary-color);
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(46, 61, 134, 0.1);
+}
+
+/* 필터 섹션 */
+.filter-section {
+    margin-bottom: 2rem;
+}
+
+.filter-section h3 {
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    padding: 0.8rem 1rem;
+    background-color: white;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    color: var(--secondary-color);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: left;
+    font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* 메인 콘텐츠 */
+.library-content {
+    min-height: 600px;
+}
+
+.content-header {
+    margin-bottom: 2rem;
+}
+
+.content-header h1 {
+    color: var(--secondary-color);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.content-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* 자료 그리드 */
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.resource-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.resource-category {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.resource-card h3 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.resource-card p {
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.resource-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(46, 61, 134, 0.2);
+}
+
+.resource-source {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.resource-source a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.resource-source a:hover {
+    text-decoration: underline;
+}
+
+.resource-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.tag {
+    padding: 0.3rem 0.8rem;
+    background-color: rgba(46, 61, 134, 0.1);
+    color: var(--secondary-color);
+    border-radius: 15px;
+    font-size: 0.85rem;
+}
+
+/* 빈 상태 */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #999;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+/* 로딩 상태 */
+.loading {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+/* 반응형 - 태블릿 */
+@media (max-width: 1024px) {
+    .library-page {
+        grid-template-columns: 250px 1fr;
+        gap: 1.5rem;
+    }
+
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 반응형 - 모바일 */
+@media (max-width: 768px) {
+    .library-page {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        margin-bottom: 2rem;
+    }
+
+    .content-header h1 {
+        font-size: 2rem;
+    }
+
+    .resources-grid {
+        gap: 1.5rem;
+    }
+}

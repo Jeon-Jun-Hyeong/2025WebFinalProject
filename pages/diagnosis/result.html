@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESG 진단 결과 - ESG 모아</title>
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/diagnosis.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- GNB -->
+    <nav class="gnb">
+        <div class="gnb-container">
+            <a href="../../index.html" class="gnb-logo">
+                <img src="../../images/bee.jpg" alt="ESG 모아 로고" class="logo-img">
+                ESG 모아
+            </a>
+            <button class="gnb-toggle">☰</button>
+            <ul class="gnb-menu">
+                <li><a href="../../index.html">소개</a></li>
+                <li><a href="../library/index.html">자료실</a></li>
+                <li><a href="./start.html" class="active">진단 도구</a></li>
+                <li><a href="../mypage/index.html">마이페이지</a></li>
+                <li class="menu-dropdown">
+                    <a href="#" class="menu-trigger">▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" class="close-dropdown">창 닫기 [X]</a></li>
+                        <li><a href="../../index.html">소개</a></li>
+                        <li><a href="../library/index.html">자료실</a></li>
+                        <li><a href="./start.html">진단 도구</a></li>
+                        <li><a href="../mypage/index.html">마이페이지</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="main-content">
+        <div class="container">
+            <div class="result-page">
+                <div class="result-header">
+                    <h1>ESG 진단 결과</h1>
+                    <div class="result-summary">전체 ESG 점수: 0점</div>
+                </div>
+
+                <div class="result-content">
+                    <!-- 레이더 차트 -->
+                    <div class="chart-container">
+                        <h2>영역별 점수 분포</h2>
+                        <canvas id="radarChart" width="500" height="500" class="chart-canvas"></canvas>
+                    </div>
+
+                    <!-- 카테고리별 점수 -->
+                    <div class="category-scores">
+                        <!-- JavaScript로 동적 생성 -->
+                    </div>
+
+                    <!-- 권장사항 -->
+                    <div class="recommendations">
+                        <h2>개선 권장사항</h2>
+                        <!-- JavaScript로 동적 생성 -->
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <a href="./start.html" class="btn">다시 진단하기</a>
+                    <a href="../mypage/index.html" class="btn">진단 기록 보기</a>
+                    <a href="../library/index.html" class="btn">자료실 둘러보기</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section footer-left">
+                    <h2>
+                        <img src="../../images/bee.jpg" alt="ESG 모아 로고" class="footer-logo-img">
+                        ESG 모아
+                    </h2>
+                </div>
+
+                <div class="footer-section footer-center">
+                    <p>[10123] 경기도 김포시 김포대로 123번길</p>
+                    <p>COPYRIGHT 2025 ESG-MOA ALL RIGHTS RESERVED</p>
+                </div>
+
+                <div class="footer-section footer-right">
+                    <h3>THANKS TO</h3>
+                    <div class="footer-images">
+                        <img src="../../images/school.jpg" alt="학교" class="footer-partner-img">
+                        <img src="../../images/environment.jpg" alt="환경부" class="footer-partner-img">
+                        <img src="../../images/finance.jpg" alt="금융감독원" class="footer-partner-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/common.js"></script>
+    <script src="../../js/diagnosis.js"></script>
+</body>
+</html>
